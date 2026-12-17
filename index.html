@@ -130,6 +130,15 @@ section{scroll-margin-top:110px}
 .resultados{margin-top:48px}
 .resultados p.sub{color:var(--suave);font-size:14px;margin:-6px 0 18px;line-height:1.5}
 .trilho{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.vid{position:relative;aspect-ratio:9/16;border-radius:20px;overflow:hidden;background:var(--ameixa);border:1px solid var(--borda);cursor:pointer;transition:transform .3s,box-shadow .3s,border-color .3s}
+.vid:hover{transform:translateY(-4px);border-color:rgba(226,51,127,.6);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vid .som{position:absolute;top:12px;right:12px;width:38px;height:38px;border:0;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:16px;cursor:pointer;backdrop-filter:blur(6px)}
+.vid figcaption{position:absolute;left:0;right:0;bottom:0;padding:36px 14px 14px;font-size:13px;font-weight:700;background:linear-gradient(transparent,rgba(0,0,0,.75))}
+.vid .vazio{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:10px;padding-bottom:20px;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--suave);background:linear-gradient(170deg,#4a1838,#24091a)}
+.vid .vazio .s{position:absolute;top:22%;left:50%;width:72px;transform:translateX(-50%);opacity:.16}
+.vid .play{position:absolute;top:50%;left:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;display:grid;place-items:center;background:var(--rosa);color:#fff;font-size:20px;padding-left:4px;box-shadow:0 0 0 8px rgba(226,51,127,.18);animation:respira 2.4s ease-in-out infinite}
+@keyframes respira{50%{box-shadow:0 0 0 16px rgba(226,51,127,.06)}}
 .comp{position:relative;aspect-ratio:3/4;border-radius:18px;overflow:hidden;background:var(--ameixa);border:1px solid var(--borda);user-select:none;touch-action:pan-y;transition:transform .3s,box-shadow .3s}
 .comp:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.4)}
 .comp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -186,7 +195,8 @@ footer .lema{margin-top:6px;font-size:11px;font-weight:800;letter-spacing:.32em;
   .marca-dagua{width:120vw;right:-45vw;top:20vh}
   .trilho{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}
   .trilho::-webkit-scrollbar{display:none}
-  .comp{scroll-snap-align:start}
+  .comp,.vid{scroll-snap-align:start}
+  .trilho{grid-auto-columns:62%}
   .hub-in{grid-template-columns:1fr}
   .hub .fotos{height:210px}
   .zap-fixo{display:flex;position:fixed;left:16px;right:16px;bottom:16px;z-index:30;align-items:center;justify-content:center;gap:10px;padding:15px;border-radius:16px;background:#E2337F;color:#fff;font-weight:800;box-shadow:0 10px 30px rgba(0,0,0,.45);transform:translateY(140%);transition:transform .3s}
@@ -214,7 +224,7 @@ footer .lema{margin-top:6px;font-size:11px;font-weight:800;letter-spacing:.32em;
     <a class="marca" href="#" aria-label="Silvana's Hub, início"><img src="logo-hub.webp" alt="Silvana's Hub"></a>
     <nav class="menu" id="menu" aria-label="Seções">
       <a href="#links">Links</a>
-      <a href="#resultados">Antes e depois</a>
+      <a href="#resultados">Evolução</a>
       <a href="#hub">Silvana's Hub</a>
       <a href="#" data-zap>WhatsApp</a>
     </nav>
@@ -254,7 +264,7 @@ footer .lema{margin-top:6px;font-size:11px;font-weight:800;letter-spacing:.32em;
       <div class="links">
         <a class="link destaque" data-r style="--d:.05s" href="#" data-link="hub" target="_blank" rel="noopener">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg></div>
-          <div><b>Quero entrar no Silvana's Hub</b><span>Responda o formulário e eu falo com você</span></div><i class="seta">›</i>
+          <div><b>Quero entrar no Silvana's Hub</b><span>Me chama e eu te explico como funciona</span></div><i class="seta">›</i>
         </a>
         <a class="link" data-r style="--d:.1s" href="#" data-link="site" target="_blank" rel="noopener">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
@@ -276,8 +286,8 @@ footer .lema{margin-top:6px;font-size:11px;font-weight:800;letter-spacing:.32em;
     </section>
 
     <section id="resultados" class="resultados">
-      <h2 class="titulo" data-r><img src="simbolo-rosa.svg" alt="">Antes e depois</h2>
-      <p class="sub" data-r>Resultados reais de alunas. Arraste a linha para comparar.</p>
+      <h2 class="titulo" data-r><img src="simbolo-rosa.svg" alt="">Evolução das alunas</h2>
+      <p class="sub" data-r>Alunas reais, treinando e evoluindo comigo. Toque no vídeo para ouvir.</p>
       <div class="trilho" id="trilho"></div>
     </section>
 
@@ -312,15 +322,15 @@ footer .lema{margin-top:6px;font-size:11px;font-weight:800;letter-spacing:.32em;
 <script>
 /* ===== DADOS DA SILVANA: troque aqui ===== */
 const DADOS = {
-  whatsapp: "",            // só números, com 55 e DDD. Ex.: 5511999998888
+  whatsapp: "5581992108985", // só números, com 55 e DDD
   mensagem: "Oi, Silvana! Vim pelo seu link e quero saber mais sobre o seu acompanhamento.",
   email: "",               // ex.: contato@...
   site: "",                // ex.: https://...
   hub: "",                 // link do formulário do Silvana's Hub (vazio: abre o WhatsApp)
   planilhas: "",           // link de venda das planilhas (vazio: o botão some)
   instagram: "https://www.instagram.com/silvanaalvespersonal/",
-  // fotos de antes e depois, com autorização da aluna: { antes: "...", depois: "...", legenda: "..." }
-  resultados: []
+  // vídeos das alunas evoluindo, com autorização: { video: "videos/aluna1.mp4", capa: "videos/aluna1.jpg", legenda: "..." }
+  videos: []
 };
 /* ========================================== */
 
@@ -331,7 +341,7 @@ const alvo = { site: DADOS.site, hub: DADOS.hub || zap, planilhas: DADOS.planilh
 document.querySelectorAll("[data-link]").forEach(a => {
   const url = alvo[a.dataset.link];
   if (url) a.href = url;
-  else if (a.dataset.link === "planilhas") a.remove();
+  else a.remove();   // sem link ainda: o botão não aparece
 });
 if (DADOS.email) document.querySelector("[data-email-texto]").textContent = DADOS.email;
 
@@ -344,20 +354,22 @@ document.getElementById("faixa").innerHTML = um + um + um + um;
 const nome = document.getElementById("nome");
 nome.innerHTML = [...nome.textContent].map((c, i) => c === " " ? " " : `<span class="l" style="transition-delay:${(.55 + i * .045).toFixed(3)}s">${c}</span>`).join("");
 
-// antes e depois
+// vídeos das alunas: tocam sem som quando aparecem, um toque liga o som
 const trilho = document.getElementById("trilho");
-const lista = DADOS.resultados.length ? DADOS.resultados : [{}, {}, {}];
+const lista = DADOS.videos.length ? DADOS.videos : [{}, {}, {}];
+const tocador = new IntersectionObserver(es => es.forEach(e => { const v = e.target; e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }), { threshold: .6 });
 lista.forEach((r, i) => {
   const f = document.createElement("figure");
-  f.className = "comp"; f.dataset.r = ""; f.style.setProperty("--d", (i * .1) + "s");
-  f.innerHTML = r.antes
-    ? `<img src="${r.antes}" alt="Antes"><img class="depois" src="${r.depois}" alt="Depois">`
-    : `<div class="vazio a"><img class="s" src="simbolo-rosa.svg" alt="">Foto de antes</div><div class="vazio d depois"><img class="s" src="simbolo-rosa.svg" alt="">Foto de depois</div>`;
-  f.innerHTML += `<span class="rot a">ANTES</span><span class="rot d">DEPOIS</span><div class="linha"></div><div class="alca">↔</div>
-    <input type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois">` +
-    (r.legenda ? `<figcaption>${r.legenda}</figcaption>` : "");
-  const ent = f.querySelector("input"), dep = f.querySelector(".depois"), lin = f.querySelector(".linha"), alc = f.querySelector(".alca");
-  ent.addEventListener("input", () => { const v = ent.value; dep.style.clipPath = `inset(0 0 0 ${v}%)`; lin.style.left = alc.style.left = v + "%"; });
+  f.className = "vid"; f.dataset.r = ""; f.style.setProperty("--d", (i * .1) + "s");
+  if (r.video) {
+    f.innerHTML = `<video src="${r.video}" ${r.capa ? `poster="${r.capa}"` : ""} muted loop playsinline preload="metadata"></video>
+      <button class="som" type="button" aria-label="Ligar o som">🔇</button>` + (r.legenda ? `<figcaption>${r.legenda}</figcaption>` : "");
+    const v = f.querySelector("video"), b = f.querySelector(".som");
+    f.addEventListener("click", () => { v.muted = !v.muted; b.textContent = v.muted ? "🔇" : "🔊"; b.setAttribute("aria-label", v.muted ? "Ligar o som" : "Desligar o som"); v.play().catch(() => {}); });
+    tocador.observe(v);
+  } else {
+    f.innerHTML = `<div class="vazio"><span class="play">▶</span><img class="s" src="simbolo-rosa.svg" alt="">Vídeo da aluna</div>`;
+  }
   trilho.appendChild(f);
 });
 
